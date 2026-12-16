@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A hidden column is not a deleted column: how responsive erased defaultSortOrder in Ant Design's Table — Yogeshwaran C</title>
+<meta name="description" content="Ant Design's Table dropped defaultSortOrder on responsive-hidden columns for five years. The view filter was feeding the data layer, so hiding became forgetting.">
+<meta name="author" content="Yogeshwaran C">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yogeshwaran.com/blog/2026-12-ant-design-table-responsive-sort-order">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="A hidden column is not a deleted column: how responsive erased defaultSortOrder in Ant Design's Table">
+<meta property="og:description" content="On desktop the table opened sorted; on a phone it didn't, and widening the window never fixed it. A five-year-old bug where one filtered array served both the view and the data.">
+<meta property="og:url" content="https://yogeshwaran.com/blog/2026-12-ant-design-table-responsive-sort-order">
+<meta property="og:site_name" content="Yogeshwaran C">
+<meta property="article:author" content="Yogeshwaran Chandrakasan">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:tag" content="react">
+<meta property="article:tag" content="ant-design">
+<meta property="article:tag" content="responsive">
+<meta property="article:tag" content="debugging">
+<meta property="article:tag" content="open-source">
+<meta property="og:image" content="https://yogeshwaran.com/blog/og/2026-12-ant-design-table-responsive-sort-order.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A hidden column is not a deleted column: how responsive erased defaultSortOrder in Ant Design's Table">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The column was hidden; the sort was deleted. The table couldn't tell a column you can't see from a column that doesn't exist.">
+<meta name="twitter:description" content="Why Ant Design's Table ignored defaultSortOrder on responsive columns for five years, and the +54/−5 fix that separated the view's columns from the data's.">
+<meta name="twitter:image" content="https://yogeshwaran.com/blog/og/2026-12-ant-design-table-responsive-sort-order.png">
+
+<meta name="theme-color" content="#07080b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="mask-icon" href="/favicon.svg" color="#00e5c8">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Yogeshwaran C — Writing" href="/blog/feed.xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" integrity="sha512-vswe+cgvic/XBoF1OcM/TeJ2FW0OofqAVdCZiEYkd6dwGXthvkSFWOoGGJgS2CW70VK5dQM5Oh+7ne47s74VTg==" crossorigin="anonymous">
+
+<link rel="stylesheet" href="./post.css">
+<script async src="https://plausible.io/js/pa-XXSB3KnJ2ChBu03k9DMK-.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A hidden column is not a deleted column: how responsive erased defaultSortOrder in Ant Design's Table","description":"Ant Design's Table dropped defaultSortOrder on responsive-hidden columns for five years. The view filter was feeding the data layer, so hiding became forgetting.","url":"https://yogeshwaran.com/blog/2026-12-ant-design-table-responsive-sort-order","mainEntityOfPage":{"@type":"WebPage","@id":"https://yogeshwaran.com/blog/2026-12-ant-design-table-responsive-sort-order"},"datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","@id":"https://yogeshwaran.com/#person","name":"Yogeshwaran Chandrakasan","url":"https://yogeshwaran.com/"},"publisher":{"@id":"https://yogeshwaran.com/#person"},"image":"https://yogeshwaran.com/blog/og/2026-12-ant-design-table-responsive-sort-order.png","keywords":"react, ant-design, responsive, debugging, open-source","isPartOf":{"@type":"Blog","@id":"https://yogeshwaran.com/blog/#blog"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yogeshwaran.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://yogeshwaran.com/blog/"},{"@type":"ListItem","position":3,"name":"A hidden column is not a deleted column: how responsive erased defaultSortOrder in Ant Design's Table"}]}</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav aria-label="Main navigation">
+  <a href="/" class="nav-logo">Yogesh<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/blog/" class="active">Writing</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main-content">
+<article class="post">
+  <header class="post-header">
+    <a href="./" class="back-link">← All posts</a>
+    <div class="post-meta">
+      <time datetime="2026-12-16">December 16, 2026</time>
+      <span class="dot" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <h1 class="post-title">A hidden column is not a deleted column: how responsive erased defaultSortOrder in Ant Design's Table</h1>
+    <div class="post-tags">
+      <span class="post-tag">react</span>
+      <span class="post-tag">ant-design</span>
+      <span class="post-tag">responsive</span>
+      <span class="post-tag">debugging</span>
+      <span class="post-tag">open-source</span>
+    </div>
+  </header>
+
+  <div class="post-body">
+    <p>Declare an Ant Design Table column like this:</p>
+
+<pre><code class="language-typescript">{
+  title: 'Age',
+  dataIndex: 'age',
+  sorter: (a, b) => a.age - b.age,
+  defaultSortOrder: 'descend',
+  responsive: ['md'],
+}</code></pre>
+
+    <p>On a desktop viewport, everything works: the column renders, the table opens sorted by age, descending. Open the same page on a phone and the column politely hides itself — and the table renders <em>unsorted</em>. Now rotate the phone, or widen the window past the <code>md</code> breakpoint: the Age column comes back, but the sort doesn't. It was lost on first render, permanently.</p>
+
+    <p>The bug report for this was filed in November 2021. The fix merged in June 2026. This bug outlived four major versions not because it was deep, but because it was invisible at the breakpoint where developers live.</p>
+
+    <h2>What broke</h2>
+
+    <p>Inside <code>InternalTable</code>, the <code>responsive</code> property does its work early: columns whose breakpoint doesn't match are filtered out of <code>mergedColumns</code>. Everything downstream consumes that filtered array — including <code>useSorter</code>, the hook that owns sorting:</p>
+
+<pre><code class="language-typescript">// how the sorter seeded its state — from the responsive-FILTERED set
+const [sortStates, setSortStates] = React.useState(() =>
+  collectSortStates(mergedColumns, true),
+);</code></pre>
+
+    <p>That's a <code>useState</code> initializer, so it runs exactly once, at mount. If the viewport is narrow at that moment, the Age column isn't in <code>mergedColumns</code>, its <code>defaultSortOrder</code> is never collected, and there is no second chance — defaults are, by definition, initial state. The column reappearing at a wider breakpoint changes what's rendered, not what was seeded.</p>
+
+    <p>And it wasn't just defaults. The same filtered array fed two more decisions:</p>
+
+    <ul>
+      <li><strong>Controlled sorting:</strong> <code>sortOrder</code> is re-collected from <code>mergedColumns</code> every render, so a controlled sort on a responsive-hidden column simply didn't exist as far as the data was concerned.</li>
+      <li><strong>State cleanup:</strong> in uncontrolled mode the hook pruned stale entries with <code>sortStates.filter(key in mergedColumns)</code> — logic meant to drop state for columns you <em>removed</em>. But a column hidden by a breakpoint has the same signature as a column that's gone. Sort by Age on desktop, narrow the window, and your chosen sort was garbage-collected along with the view.</li>
+    </ul>
+
+    <p>One array was doing two jobs: <em>the columns to draw</em> and <em>the columns that exist</em>. The responsive filter is a presentation concern, but it ran upstream of the data model, so hiding became forgetting. Users saw the worst version of this: the same URL showing differently ordered data on phone and desktop, with no error anywhere.</p>
+
+    <h2>What I thought the fix was (wrong first, as always)</h2>
+
+    <p>The obvious patch: stop filtering before the sorter — hand <code>useSorter</code> the full column list. That dies quickly, because <code>useSorter</code> doesn't just read state, it renders: its <code>injectSorter</code> pass decorates column headers with sort icons and click handlers. Feed it unfiltered columns and hidden columns grow visible affordances again. The hook genuinely needs the filtered set <em>for rendering</em>.</p>
+
+    <p>The next idea: re-collect defaults when the column reappears. Also wrong, and worse — now widening the window re-sorts data the user may have deliberately re-ordered. A default that re-applies itself isn't a default anymore; it's a recurring override.</p>
+
+    <p>Both dead ends point at the real shape of the problem: the hook had two inputs all along, and it was receiving only one of them.</p>
+
+    <h2>The fix</h2>
+
+    <p><a href="https://github.com/ant-design/ant-design/pull/58008" target="_blank" rel="noopener noreferrer">PR #58008</a>, +54/−5: <code>useSorter</code> gains a <code>baseColumns</code> prop — the pre-responsive column set — and uses it everywhere sort <em>intent</em> is read, while <code>mergedColumns</code> keeps driving everything that's <em>drawn</em>:</p>
+
+<pre><code class="language-diff">+  const collectColumns = baseColumns ?? mergedColumns;
++
+   const [sortStates, setSortStates] = React.useState(() =>
+-    collectSortStates(mergedColumns, true),
++    collectSortStates(collectColumns, true),
+   );</code></pre>
+
+    <p>The same swap applies to controlled-order collection and to the stale-state filter, so all three failure modes close at once: defaults on hidden columns seed correctly, controlled <code>sortOrder</code> applies while hidden, and a user's sort survives a breakpoint change. A hidden column keeps contributing its sort to the data; it just doesn't render a sort icon nobody can see. The <code>?? mergedColumns</code> fallback keeps any direct caller of the hook on its old behavior.</p>
+
+    <p>A regression test pins the heart of it: render a responsive sorter column below its breakpoint, assert only one header <code>&lt;th&gt;</code> exists — and assert the rows are sorted anyway. Visibility and intent, finally tested as separate facts.</p>
+
+    <h2>The takeaway</h2>
+
+    <p><strong>A filter built for the view must never be the data layer's source of truth.</strong> The moment one filtered array answers both "what do we draw?" and "what exists?", every view-layer decision silently becomes a data-layer decision. Here, a CSS-adjacent concern — breakpoints — was deciding how rows were ordered.</p>
+
+    <p>The five-year lifespan is the other lesson. This bug reproduced only when a sorter, a <code>responsive</code> declaration, and a narrow viewport lined up — and developers overwhelmingly build and review tables on wide screens. <strong>Bugs that hide at the developer's own breakpoint age better than any other kind.</strong> If your component tree changes shape responsively, test the <em>behavior</em> at the breakpoints, not just the layout.</p>
+
+    <p><strong>Screenshot-worthy line: "The column was hidden; the sort was deleted. The table couldn't tell a column you can't see from a column that doesn't exist."</strong></p>
+
+    <p>It's the same species of bug as <a href="./2026-09-nestjs-swagger-shared-mimetype-references">September's shared mimetype schema</a> — one value quietly serving two roles until the roles disagree — and the silent-disagreement theme <a href="./2026-11-nestjs-graphql-parenless-arrow-arity">November's post</a> traced between a function and its source text. The pattern keeps paying: find the value with two jobs, and you've usually found the bug.</p>
+
+    <h2>Why this PR is a good first OSS contribution</h2>
+
+    <p>An issue open since 2021 sounds like expert territory. It isn't — age measures reproduction friction, not depth. This one needed three things to line up before anyone saw it, and the fix is 54 lines including comments and a test. Old issues in big repos are often small bugs with awkward repros, which makes them ideal first contributions: the maintainers already triaged them as real, nobody is racing you to them, and a reliable reproduction is half the review done. Sort the issue tracker by oldest open bug, and pick the first one you can reproduce in a sandbox in under an hour.</p>
+  </div>
+
+  <footer class="post-footer">
+    <p class="signoff">
+      <em>Written after merging <a href="https://github.com/ant-design/ant-design/pull/58008" target="_blank" rel="noopener noreferrer">#58008</a> into ant-design/ant-design. Part of an ongoing series on fixes I've shipped to open-source projects — follow at <a href="/">yogeshwaran.com</a>.</em>
+    </p>
+    <p class="signoff" style="margin-top:1rem">
+      <em>See also: <a href="./2026-09-nestjs-swagger-shared-mimetype-references">One schema, every mimetype</a> — the last time one value held two jobs; there it was an object shared across media types, here an array shared between the view and the data.</em>
+    </p>
+  </footer>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>&copy; <span id="yr"></span> Yogeshwaran Chandrakasan &middot; All rights reserved.</span>
+    <span><a href="/">← Back to portfolio</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" integrity="sha512-jwrwRWZWW9J6bjmBOJxPcbRvEBSQeY4Ad0NEXSfP0vwYi/Yu9x5VhDBl3wz6Pnxs8Rx/t1P8r9/OHCRciHcT7Q==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js" integrity="sha512-uOw7XYETzS/DPmmirpP5UCMihSDNMeyTS965J0/456OSPfxn9xEtHHjj5Q/5WefVdqyMfN/afmQnNpZd/tpkcA==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-diff.min.js" integrity="sha512-tBR4SAva+2bw36ToxaFeOEvgqxWHON25E9xp+kEBfw175sS5OusQEH8GrigKgTdHUXcKsK1yiyfo7fctBYl+rA==" crossorigin="anonymous"></script>
+<script>(function(){var y=new Date().getFullYear();document.getElementById('yr').textContent=y>2025?'2025–'+y:'2025';})();</script>
+</body>
+</html>

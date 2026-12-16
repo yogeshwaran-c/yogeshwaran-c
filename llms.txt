@@ -12,6 +12,7 @@
 
 Every post is also served as clean markdown at the same URL with a .md extension — prefer those for machine reading.
 
+- [A hidden column is not a deleted column: how responsive erased defaultSortOrder in Ant Design's Table](https://yogeshwaran.com/blog/2026-12-ant-design-table-responsive-sort-order.md): the sorter seeded state from the responsive-filtered column set, so a hidden column's defaultSortOrder and controlled sortOrder were dropped; fixed by threading the pre-responsive baseColumns into useSorter (ant-design/ant-design#58008)
 - [x => x + 2 takes zero arguments: the regex that counts function parameters in NestJS GraphQL](https://yogeshwaran.com/blog/2026-11-nestjs-graphql-parenless-arrow-arity.md): the parameter-counting regex only read parenthesized lists, so parenless arrows counted as 0; fixed with a bare-identifier fallback and an unskipped regression test (nestjs/graphql#3949)
 - [The dark theme the browser didn't know about: one line of color-scheme in Swagger UI](https://yogeshwaran.com/blog/2026-10-swagger-ui-dark-mode-color-scheme.md): a class-toggled dark theme never told the browser, so native widgets rendered light; fixed with one line of color-scheme: dark (swagger-api/swagger-ui#10844)
 - [One schema, every mimetype: the shared-reference bug in NestJS Swagger's content wrapper](https://yogeshwaran.com/blog/2026-09-nestjs-swagger-shared-mimetype-references.md): every declared media type got the same schema object, so any later edit was a broadcast; fixed with a cloneDeep per mimetype (nestjs/swagger#3945)
