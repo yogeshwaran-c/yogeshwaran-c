@@ -8,7 +8,7 @@
     <language>en-us</language>
     <managingEditor>yogeshwaran.chandrakasan@gmail.com (Yogeshwaran Chandrakasan)</managingEditor>
     <webMaster>yogeshwaran.chandrakasan@gmail.com (Yogeshwaran Chandrakasan)</webMaster>
-    <lastBuildDate>Mon, 16 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>hand-rolled</generator>
     <image>
       <url>https://yogeshwaran.com/favicon.svg</url>
@@ -16,6 +16,19 @@
       <link>https://yogeshwaran.com/blog/</link>
     </image>
 
+    <item>
+      <title>A hidden column is not a deleted column: how responsive erased defaultSortOrder in Ant Design's Table</title>
+      <link>https://yogeshwaran.com/blog/2026-12-ant-design-table-responsive-sort-order</link>
+      <guid isPermaLink="true">https://yogeshwaran.com/blog/2026-12-ant-design-table-responsive-sort-order</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <author>yogeshwaran.chandrakasan@gmail.com (Yogeshwaran Chandrakasan)</author>
+      <category>react</category>
+      <category>ant-design</category>
+      <category>responsive</category>
+      <category>debugging</category>
+      <category>open-source</category>
+      <description><![CDATA[Ant Design's Table seeded its sort state from the responsive-filtered column set, so defaultSortOrder on a breakpoint-hidden column was silently dropped — and a user's chosen sort was garbage-collected when the column hid. Filed 2021, fixed 2026: the view's filter was the data layer's source of truth.]]></description>
+    </item>
     <item>
       <title>x =&gt; x + 2 takes zero arguments: the regex that counts function parameters in NestJS GraphQL</title>
       <link>https://yogeshwaran.com/blog/2026-11-nestjs-graphql-parenless-arrow-arity</link>
