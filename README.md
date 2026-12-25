@@ -21,6 +21,8 @@ Full Stack Developer with experience since 2022 architecting scalable web applic
 - 🌱 Active OSS contributor with **230+ merged PRs** across the **NestJS** ecosystem (CLI, GraphQL, Swagger, TypeORM), **BullMQ**, **VS Code**, **Ant Design**, **Angular Material**, **Supabase**, **Directus**, and more
 - 📍 Based in **Chennai, India**
 
+Side project: [NestJS starter kits, made to order](https://kits.yogeshwaran.com), a tested NestJS starter with the modules you choose.
+
 ---
 
 ### Tech Stack
