@@ -9,7 +9,7 @@
     "package:site": "node scripts/package-site.cjs"
   },
   "devDependencies": {
-    "lighthouse": "13.6.0",
+    "lighthouse": "13.9.1",
     "playwright-core": "1.65.1"
   }
 }
